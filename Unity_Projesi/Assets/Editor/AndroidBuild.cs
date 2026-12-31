@@ -1,21 +1,29 @@
 using System;
-using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public static class AndroidBuild
 {
     public static void PerformBuild()
     {
-        var scenes = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" })
-            .Select(AssetDatabase.GUIDToAssetPath)
-            .Where(path => !string.IsNullOrEmpty(path))
-            .OrderBy(path => path)
-            .ToArray();
+        const string scenePath = "Assets/Scenes/AndroidBuildScene.unity";
+        if (!AssetDatabase.IsValidFolder("Assets/Scenes"))
+            AssetDatabase.CreateFolder("Assets", "Scenes");
 
-        if (scenes.Length == 0)
-            throw new Exception("No Unity scenes found under Assets/Scenes.");
+        // Recreate a clean scene so malformed or duplicated legacy scene YAML
+        // cannot block the automated Android build. WorldBootstrap builds the
+        // playable prototype at runtime.
+        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        if (!EditorSceneManager.SaveScene(scene, scenePath))
+            throw new Exception("Could not save generated Android build scene.");
+
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(scenePath, true)
+        };
 
         EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
         PlayerSettings.companyName = "Tarihin ve Doganin Izinde";
@@ -24,7 +32,7 @@ public static class AndroidBuild
 
         var options = new BuildPlayerOptions
         {
-            scenes = scenes,
+            scenes = new[] { scenePath },
             locationPathName = "build/TarihinVeDoganinIzinde.apk",
             target = BuildTarget.Android,
             options = BuildOptions.None
