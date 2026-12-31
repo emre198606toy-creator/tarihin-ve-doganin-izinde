@@ -16,9 +16,10 @@ jobs:
         shell: bash
         run: |
           test -f Unity_Projesi/Assets/Scripts/WorldBootstrap.cs
+          test -f Unity_Projesi/Assets/Editor/AndroidBuild.cs
           test -f Unity_Projesi/Packages/manifest.json
           test -f Unity_Projesi/ProjectSettings/ProjectVersion.txt
-          echo "Unity project scaffold found."
+          echo "Unity project and Android build entry point found."
       - name: Build Android with Unity
         uses: game-ci/unity-builder@v4
         env:
@@ -30,10 +31,10 @@ jobs:
           targetPlatform: Android
           buildName: TarihinVeDoganinIzinde
           buildsPath: build
-          buildMethod: UnityEditor.BuildPipeline.BuildPlayer
+          buildMethod: AndroidBuild.PerformBuild
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TarihinVeDoganinIzinde-Android
-          path: build/**/*.apk
+          path: build/TarihinVeDoganinIzinde.apk
           if-no-files-found: error
