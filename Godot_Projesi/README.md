@@ -1,11 +1,13 @@
 # Tarihin ve Doganin Izinde - 3D (Godot surumu)
 
-Efes'ten esinlenen, gercek olcekli olmayan kucuk bir 3D kesif oyunu.
+Acilis sahnesi stilize Istanbul (istanbul.gd): gun batimi, Bogaz, Galata Kulesi,
+Kiz Kulesi, 15 Temmuz Sehitler Koprusu, sehir ve vapurlar. Gercek olcekli degildir.
 
-- Sol taraf: yurume. Sag taraf: kamerayi cevirme. ZIPLA dugmesi.
-- 6 kesif noktasi, damga ve bilgi karti, telefonda kayit.
-- Gunduz / gun batimi.
-- Tum modeller kodla uretilir, disaridan dosya kullanilmaz.
+- Acilista otomatik hava turu ve bilgi kartlari.
+- Sol taraf: ucma. Sag taraf: bakma. Yukari/asagi oklari. "Turu baslat".
+- Tum modeller kodla uretilir.
+
+Onceki Efes yurume sahnesi main.tscn dosyasinda durur.
 
 APK: GitHub > Actions > "Android Godot Build" > son calisma > Artifacts.
 Lisans veya gizli anahtar gerekmez. Her derleme yeni bir test imzasi
