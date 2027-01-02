@@ -87,7 +87,7 @@ func gok(ust: Color, ufuk: Color, gunes_acisi: Vector3, sis := 0.0016) -> void:
 	gunes.light_color = Color("ffeccc")
 	gunes.light_energy = 0.62
 	gunes.shadow_enabled = true
-	gunes.directional_shadow_max_distance = 160
+	gunes.directional_shadow_max_distance = 110
 	add_child(gunes)
 
 func doku(a: Color, b: Color, siklik := 0.08) -> NoiseTexture2D:
@@ -107,6 +107,11 @@ func mat(a: Color, b: Color, olcek := 0.25) -> StandardMaterial3D:
 		m.uv1_world_triplanar = true
 		m.uv1_scale = Vector3.ONE * olcek
 		m.roughness = 0.95
+		# yuzey puruzu
+		var puruz := NoiseTexture2D.new()
+		var n := FastNoiseLite.new(); n.frequency = 0.045; n.fractal_octaves = 4
+		puruz.noise = n; puruz.seamless = true; puruz.as_normal_map = true; puruz.bump_strength = 6.0
+		m.normal_enabled = true; m.normal_texture = puruz; m.normal_scale = 0.8
 		mats[key] = m
 	return mats[key]
 
