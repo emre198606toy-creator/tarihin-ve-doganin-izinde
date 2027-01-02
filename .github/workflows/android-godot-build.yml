@@ -28,9 +28,14 @@ jobs:
           T=$HOME/.local/share/godot/export_templates/$V.stable
           mkdir -p $T
           unzip -q -j templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d $T
+      # Ayni test imzasi saklanir ki yeni APK eskisinin uzerine kurulabilsin.
+      - uses: actions/cache@v4
+        with:
+          path: ~/debug.keystore
+          key: izinde-test-imzasi-v1
       - name: Test imzasi ve Android ayari
         run: |
-          keytool -genkeypair -keystore $HOME/debug.keystore -storepass android -keypass android \
+          test -f $HOME/debug.keystore || keytool -genkeypair -keystore $HOME/debug.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
           mkdir -p $HOME/.config/godot
           cat > $HOME/.config/godot/editor_settings-4.4.tres <<CFG
